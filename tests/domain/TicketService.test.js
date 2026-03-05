@@ -1,4 +1,3 @@
-import { describe, it, expect, beforeEach } from 'vitest';
 import { TicketService } from '../../src/domain/services/TicketService.js';
 import {} from '../../src/domain/ports/outbound/ITicketRepository.js';
 import { TicketStatus, TicketPriority } from '../../src/domain/entities/Ticket.js';
