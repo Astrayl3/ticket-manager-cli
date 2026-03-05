@@ -5,5 +5,7 @@ export declare class JsonTicketRepository implements ITicketRepository {
     save(ticket: Ticket): Promise<void>;
     findAll(): Promise<Ticket[]>;
     findById(id: string): Promise<Ticket | null>;
+    findByTag(tag: string): Promise<Ticket[]>;
+    findUnprocessed(): Promise<Ticket[]>;
 }
 //# sourceMappingURL=JsonTicketRepository.d.ts.map

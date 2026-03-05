@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import {} from '../../domain/ports/outbound/ITicketRepository.js';
-import {} from '../../domain/entities/Ticket.js';
+import { TicketStatus } from '../../domain/entities/Ticket.js';
 export class JsonTicketRepository {
     filePath = './data/tickets.json';
     async save(ticket) {
@@ -26,6 +26,14 @@ export class JsonTicketRepository {
     async findById(id) {
         const tickets = await this.findAll();
         return tickets.find(t => t.id === id) || null;
+    }
+    async findByTag(tag) {
+        const tickets = await this.findAll();
+        return tickets.filter(t => t.tags.includes(tag));
+    }
+    async findUnprocessed() {
+        const tickets = await this.findAll();
+        return tickets.filter(ticket => ticket.status === TicketStatus.NEW);
     }
 }
 //# sourceMappingURL=JsonTicketRepository.js.map

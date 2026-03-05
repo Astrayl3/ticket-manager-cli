@@ -1,8 +1,9 @@
 export var TicketStatus;
 (function (TicketStatus) {
-    TicketStatus["OPEN"] = "OPEN";
-    TicketStatus["IN_PROGRESS"] = "IN_PROGRESS";
-    TicketStatus["DONE"] = "DONE";
+    TicketStatus["NEW"] = "New";
+    TicketStatus["IN_PROGRESS"] = "In Progress";
+    TicketStatus["SOLVED"] = "Solved";
+    TicketStatus["CANCELLED"] = "Cancelled";
 })(TicketStatus || (TicketStatus = {}));
 export var TicketPriority;
 (function (TicketPriority) {

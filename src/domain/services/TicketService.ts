@@ -7,9 +7,9 @@ export class TicketService {
     async createTicket(title: string, description: string, priority: TicketPriority,  tags: string[]) : Promise<Ticket> {
         const newTicket: Ticket = {
             id: Math.random().toString(36).substr(2, 9), // Simple ID
-            title,
+            title, 
             description,
-            status: TicketStatus.OPEN,
+            status: TicketStatus.NEW,
             priority,
             tags,
             createdAt: new Date()
@@ -23,7 +23,7 @@ export class TicketService {
         return await this.ticketRepository.findAll();
     }
 
-    async getTicketById(id: string): Promise<Ticket | null> {
+    async getTicketById(id: number | string): Promise<Ticket | null> {
         return await this.ticketRepository.findById(id);
     }
 
@@ -33,5 +33,33 @@ export class TicketService {
         ticket.status = newStatus;
         await this.ticketRepository.save(ticket);
         return ticket;
+    }
+
+    async getTicketsByTag(tag: string): Promise<Ticket[]> {
+        return await this.ticketRepository.findByTag(tag);
+    }
+
+    async getUnprocessedTickets(): Promise<Ticket[]> {
+        const rawTickets = await this.ticketRepository.findUnprocessed();
+        return rawTickets.map(t => ({
+                id: t.id,
+                title: t.name,
+                status: Array.isArray(t.stage_id) ? t.stage_id[1] : 'Unknown',
+                createdAt: t.create_date,
+                tags: Array.isArray(t.tag_ids) ? t.tag_ids : [],
+                description: t.description || '',
+                priority: t.priority || 'Normal'
+            }));
+    }
+    async createOdooTicket(title: string, description: string, priority: string): Promise<void> {
+        await this.ticketRepository.save({
+            id: '',
+            title,
+            description,
+            status: TicketStatus.NEW,
+            priority: priority as TicketPriority,
+            tags: [],
+            createdAt: new Date()
+        });
     }
 }

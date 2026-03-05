@@ -1,7 +1,8 @@
 export enum TicketStatus {
-    OPEN = 'OPEN',
-    IN_PROGRESS = 'IN_PROGRESS',
-    DONE = 'DONE'
+    NEW = 'New',
+    IN_PROGRESS = 'In Progress',
+    SOLVED = 'Solved',
+    CANCELLED = 'Cancelled'
 }
 
 export enum TicketPriority {
