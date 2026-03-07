@@ -11,7 +11,7 @@
     - Odoo adapter (OdooTicketRepository) sẽ chuyển đổi yêu cầu thành gói JSON-RPC sau đó sẽ gọi authenticate() để lấy uid trước khi truy vấn dữ liệu.
 
 ### 2. Data Flow
-CLI parse input chuyển id từ string sang number à Service gọi repo để chuyển id xuống port à Adapter check auth rồi lấy uid à Adapter call JSON-RPC với phương thức read và args:[id] à Adapter mapping để chuyển stage_id: [1, “New”] sang status: “NEW” à CLI sẽ render thông tin lên console.
+CLI parse input chuyển id từ string sang number --> Service gọi repo để chuyển id xuống port --> Adapter check auth rồi lấy uid --> Adapter call JSON-RPC với phương thức read và args:[id] --> Adapter mapping để chuyển stage_id: [1, “New”] sang status: “NEW” --> CLI sẽ render thông tin lên console.
 
 ### 3. Data Mapping
 - Để đảm bảo Domain không bị phụ thuộc vào cấu trúc của Odoo, em thực hiện mapping dữ liệu như sau:
