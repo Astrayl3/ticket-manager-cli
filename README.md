@@ -1,14 +1,23 @@
+# Ticket Manager CLI (Odoo ERP)
+
+CLI tool written in TypeScript to authenticate and manage tickets on an Odoo server via JSON-RPC.
+
+---
+
 ## 1. Cấu hình môi trường (Environment Setup)
-Để ứng dụng có thể kết nối với server Odoo, cần tạo một file định danh môi trường `.env` tại thư mục gốc của dự án.
-Các bước thực hiện:
+
+Để ứng dụng có thể kết nối với server Odoo, cần tạo một file định danh môi trường `.env` tại thư mục gốc của dự án. Các bước thực hiện:
+
 1. Tạo file mang tên `.env`.
 2. Sao chép và điền các thông tin sau:
 
 ```env
-# URL của server Odoo 
-ODOO_URL=[https://your-instance.odoo.com]
+# URL của server Odoo
+ODOO_URL=[https://your-instance.odoo.com](https://your-instance.odoo.com)
+
 # Tên Database của Odoo
 ODOO_DB=your-database-name
+
 # Thông tin xác thực
 ODOO_USERNAME=your-email@example.com
 ODOO_PASSWORD=your-api-key-or-password
